@@ -32,6 +32,8 @@ Copy `.env.example` to `.env` (never commit `.env`) and fill in:
 
 Site-wide content (contact email, social links, chatbot URL and the menu) lives in `src/app/site.config.ts`.
 
+The chat widget is switched off for now (`CHATBOT_URL` is empty). To turn it back on, get the chatbot running at https://chatbot.svdpixel.com, then set `CHATBOT_URL` to that address.
+
 ## Deploying
 
 The site needs a host that can run Node.js, because the contact form runs on the server. Options include a VPS, Railway, Render, or cPanel's "Setup Node.js App".
@@ -42,7 +44,6 @@ The site needs a host that can run Node.js, because the contact form runs on the
 
 Before going live:
 
-- [ ] The chatbot at https://chatbot.svdpixel.com is running. If it isn't, set `CHATBOT_URL` to `''` in `src/app/site.config.ts` to hide the widget.
 - [ ] Send yourself a test message through the contact form.
 - [ ] If the site is served under any other host name, add it to `NG_ALLOWED_HOSTS`, otherwise those requests get a 400 error.
 - [ ] Review the privacy policy text in `src/app/privacy/privacy.html`.

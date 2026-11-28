@@ -8,10 +8,11 @@ export const SITE_NAME = 'SVD Pixel';
 export const CONTACT_EMAIL = 'support@svdpixel.com';
 
 /**
- * The chatbot embedded at the bottom-right of every page.
- * Set to an empty string to switch the widget off, e.g. while the chatbot backend is offline.
+ * The chatbot embedded at the bottom-right of every page. An empty string switches the widget off.
+ * Off since 28 November 2026 while the chatbot is offline. To turn it back on, set this to
+ * 'https://chatbot.svdpixel.com' once the chatbot is running there again.
  */
-export const CHATBOT_URL: string = 'https://chatbot.svdpixel.com';
+export const CHATBOT_URL: string = '';
 
 export interface SocialLink {
   label: string;
