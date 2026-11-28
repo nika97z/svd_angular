@@ -1,0 +1,71 @@
+<header class="top">
+  <a class="logo" routerLink="/" aria-label="SVD Pixel home">
+    <app-logo />
+    <span>SVD pixel</span>
+  </a>
+  <a class="back" routerLink="/">Back to home</a>
+</header>
+
+<main id="main-content" class="content" tabindex="-1">
+  <h1>Privacy policy</h1>
+  <p class="updated">Last updated: 28 November 2026</p>
+
+  <p>
+    This policy explains what information SVD Pixel ("we", "us") collects through this website and
+    how we use it. If you have any questions, email us at
+    <a [href]="'mailto:' + email">{{ email }}</a>.
+  </p>
+
+  <h2>Information you send us</h2>
+  <p>
+    When you use the contact form, we receive your name, your email address and your message. We use
+    them only to reply to you and to discuss the project you asked about. We don't sell this
+    information or use it for advertising.
+  </p>
+  <p>
+    Messages from the contact form reach us by email, using Google (Gmail) as our email provider.
+  </p>
+
+  @if (chatbotHost) {
+    <h2>The chat assistant</h2>
+    <p>
+      The chat window at the bottom of each page is our chat assistant, hosted at {{ chatbotHost }}.
+      If you use it, the messages you type are sent to that service so it can answer you. Please
+      don't share sensitive personal information in the chat.
+    </p>
+  }
+
+  <h2>Cookies and tracking</h2>
+  <p>
+    This website doesn't use advertising or analytics cookies, and it doesn't track you across other
+    websites.
+    @if (chatbotHost) {
+      The chat assistant may store a small amount of data in your browser so it can keep your
+      conversation open.
+    }
+  </p>
+
+  <h2>Technical data</h2>
+  <p>
+    Like most websites, our server and hosting provider process technical data such as your IP
+    address and browser type to deliver pages, keep the site secure and stop abuse of the contact
+    form.
+  </p>
+
+  <h2>How long we keep it</h2>
+  <p>
+    We keep contact messages for as long as we need them to handle your enquiry and any work that
+    follows. You can ask us to delete them at any time.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    You can ask us what information we hold about you, and ask us to correct or delete it, by
+    emailing <a [href]="'mailto:' + email">{{ email }}</a>.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>If we change this policy, we will update this page and the date at the top.</p>
+</main>
+
+<app-footer />

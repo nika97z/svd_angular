@@ -1,0 +1,72 @@
+:host {
+  display: block;
+  background-color: #000000;
+  color: rgb(230, 232, 240);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10%;
+  border-bottom: 0.5px solid #333333;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+
+  app-logo {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.back {
+  color: #ffffff;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 20px 96px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .updated {
+    margin: 8px 0 32px;
+    font-size: 0.95rem;
+    color: #a6aab8;
+  }
+
+  h2 {
+    margin: 36px 0 8px;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  p + p {
+    margin-top: 12px;
+  }
+
+  a {
+    color: #c4b5fd;
+  }
+}

@@ -2,10 +2,11 @@
 
 <div class="wrap">
   <div class="ticker-wrap">
-    <div class="ticker" #ticker>
-      <span class="ticker-item">Our chatbot is here to help you.</span>
-      <span class="ticker-item">Our chatbot is here to help you.</span>
+    <p class="sr-only">{{ text }}</p>
+    <div class="ticker" aria-hidden="true">
+      @for (copy of copies; track copy) {
+        <span class="ticker-item">{{ text }}</span>
+      }
     </div>
   </div>
 </div>
- 

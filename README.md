@@ -1,59 +1,54 @@
-# SvdAngular
+# SVD Pixel website
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+The marketing site for [svdpixel.com](https://svdpixel.com): Angular 21 with server-side rendering and prerendered pages. An Express server (`src/server.ts`) serves the site and handles the contact form, which sends email through Gmail.
 
-## Development server
+## Requirements
 
-To start a local development server, run:
+- Node.js 22 or 24 (LTS releases). Odd-numbered releases such as Node 25 are not meant for production.
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Local development
 
 ```bash
-ng generate component component-name
+npm install
+npm start        # dev server on http://localhost:4200
+npm test         # unit tests (Vitest)
+npm run build    # production build in dist/svd_angular/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+To try the production build locally: `npm run build`, then `npm run serve:ssr:svd_angular` and open http://localhost:4000.
 
-```bash
-ng generate --help
-```
+## Configuration
 
-## Building
+Copy `.env.example` to `.env` (never commit `.env`) and fill in:
 
-To build the project run:
+| Variable             | Purpose                                                                                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GMAIL_USER`         | Gmail address that sends the contact form emails.                                                                                                                                                       |
+| `GMAIL_APP_PASSWORD` | An app password for that account (Google Account → Security → App passwords). Without it the form replies "temporarily unavailable".                                                                    |
+| `CONTACT_TO_EMAIL`   | Where contact messages are delivered. Defaults to `GMAIL_USER`.                                                                                                                                         |
+| `PORT`               | Port the server listens on. Default `4000`.                                                                                                                                                             |
+| `TRUST_PROXY`        | Number of reverse proxies in front of the server. Default `1`, which is right for almost every host. Use `0` only if visitors connect straight to Node. Rate limiting depends on this being correct. |
+| `NG_ALLOWED_HOSTS`   | Extra host names allowed to render pages, comma-separated. `svdpixel.com`, `www.svdpixel.com` and `localhost` are already allowed in `angular.json`; add others, such as a hosting preview URL, here.    |
 
-```bash
-ng build
-```
+Site-wide content (contact email, social links, chatbot URL and the menu) lives in `src/app/site.config.ts`.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Deploying
 
-## Running unit tests
+The site needs a host that can run Node.js, because the contact form runs on the server. Options include a VPS, Railway, Render, or cPanel's "Setup Node.js App".
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. `npm ci` then `npm run build`.
+2. Start the server with `NODE_ENV=production node dist/svd_angular/server/server.mjs`, with the variables above set.
+3. Point `svdpixel.com` and `www.svdpixel.com` at the host, with HTTPS enabled.
 
-```bash
-ng test
-```
+Before going live:
 
-## Running end-to-end tests
+- [ ] The chatbot at https://chatbot.svdpixel.com is running. If it isn't, set `CHATBOT_URL` to `''` in `src/app/site.config.ts` to hide the widget.
+- [ ] Send yourself a test message through the contact form.
+- [ ] If the site is served under any other host name, add it to `NG_ALLOWED_HOSTS`, otherwise those requests get a 400 error.
+- [ ] Review the privacy policy text in `src/app/privacy/privacy.html`.
 
-For end-to-end (e2e) testing, run:
+## Adding a page
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Add the route, with a `title` and `data.description`, in `src/app/app.routes.ts`.
+2. Add its path to `PRERENDERED_PATHS` in `src/app/app.routes.server.ts`.
+3. Add its URL to `public/sitemap.xml`.

@@ -1,0 +1,18 @@
+<main id="main-content" class="page" tabindex="-1">
+  <a class="logo" routerLink="/" aria-label="SVD Pixel home">
+    <app-logo />
+    <span>SVD pixel</span>
+  </a>
+  <p class="code" aria-hidden="true">404</p>
+  <h1>This page doesn't exist</h1>
+  <p class="lead">The link may be broken, or the page may have moved.</p>
+  <nav aria-label="Main">
+    <ul>
+      @for (link of links; track link.path) {
+        <li>
+          <a [routerLink]="link.path">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+</main>

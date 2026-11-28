@@ -1,11 +1,19 @@
+:host {
+  display: block;
+  background-color: #000000;
+}
+
+// On smaller screens the chat widget covers the bottom-right corner; leave room to scroll past it.
+@media (max-width: 890px) {
+  :host {
+    padding-bottom: var(--chat-widget-clearance, 0px);
+  }
+}
+
 .main {
   width: 100%;
   height: 80vh;
-  background: radial-gradient(
-    #1a3a6e 0%,
-    #0d1b3e 40%, 60%,
-    #000000 100%
-  );
+  background: radial-gradient(#1a3a6e 0%, #0d1b3e 40%, 60%, #000000 100%);
   position: relative;
   display: flex;
   justify-content: flex-end;
@@ -15,10 +23,11 @@
     position: absolute;
     top: 10%;
     left: 40%;
-    svg {
-      width: 100%;
-      height: 100%;
-      fill: rgb(230, 232, 240);
+    color: rgb(230, 232, 240);
+
+    app-logo {
+      width: 300px;
+      height: auto;
     }
   }
 
@@ -39,8 +48,12 @@
       width: auto;
       height: 200px;
       color: rgb(230, 232, 240);
-      .pix { font-size: 30px; }
-      .we  { font-size: 20px; }
+      .pix {
+        font-size: 30px;
+      }
+      .we {
+        font-size: 20px;
+      }
     }
 
     .links {
@@ -50,12 +63,24 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      p { font-size: 30px; }
+
+      .email {
+        font-size: 30px;
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
       .socials {
         display: flex;
         width: 100%;
-        justify-content: space-between;
+        gap: 16px;
+        list-style: none;
         margin-bottom: 100px;
+
         .social-icon {
           width: 34px;
           height: 34px;
@@ -67,29 +92,58 @@
           justify-content: center;
           color: #374151;
           text-decoration: none;
-          transition: background 0.2s, color 0.2s;
-          &:hover { background: #0d1b3e; color: #fff; border-color: #f97316; }
+          transition:
+            background 0.2s,
+            color 0.2s;
+
+          &:hover {
+            background: #0d1b3e;
+            color: #fff;
+            border-color: #f97316;
+          }
         }
       }
     }
   }
+
+  .legal {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    font-size: 13px;
+    color: rgba(230, 232, 240, 0.8);
+
+    a {
+      color: inherit;
+
+      &:hover {
+        color: #ffffff;
+      }
+    }
+  }
 }
-  // ─── Tablet (≤1024px) ───────────────────────────────────────────
+
 @media (max-width: 1184px) {
-  .main{
-    .svg{
+  .main {
+    .svg {
       left: 35%;
       top: 13%;
     }
   }
 }
+
 @media (max-width: 1164px) {
-  .main{
-    .svg{
+  .main {
+    .svg {
       left: 30%;
       top: 15%;
     }
-    .footer{
+    .footer {
       padding-left: 5vw;
       padding-right: 5vw;
     }
@@ -97,30 +151,30 @@
 }
 
 @media (max-width: 890px) {
-  .main{
+  .main {
     height: 60vh;
-    .svg{
+    .svg {
       left: 40%;
       top: 20%;
-      svg{
-        width: 60%;
-        height: 60%;
+
+      app-logo {
+        width: 180px;
       }
     }
-    .footer{
+    .footer {
       padding-left: 5vw;
       padding-right: 5vw;
-      .links{
+      .links {
         gap: 20px;
         padding-bottom: 190px;
         justify-content: center;
-        .socials{
+        .socials {
           flex-direction: column;
           gap: 20px;
           align-items: flex-end;
           order: 1;
         }
-        .email{
+        .email {
           order: 2;
         }
       }
@@ -129,30 +183,29 @@
 }
 
 @media (max-width: 475px) {
-  .main{
+  .main {
     position: relative;
     height: 60vh;
-    .svg{
+    .svg {
       left: 35%;
       top: 30%;
-      svg{
-        width: 50%;
-        height: 50%;
+
+      app-logo {
+        width: 127px;
       }
     }
-    .footer{
+    .footer {
       padding-left: 5vw;
       padding-right: 5vw;
-      .textarea{
-        // position: fixed;
+      .textarea {
         display: none;
       }
-      .links{
+      .links {
         gap: 20px;
         padding-bottom: 190px;
         justify-content: center;
         width: 100%;
-        .socials{
+        .socials {
           flex-direction: column;
           gap: 20px;
           align-items: flex-end;
@@ -160,7 +213,7 @@
           margin-bottom: 0;
           margin-right: 200px;
         }
-        .email{
+        .email {
           margin-top: 100px;
           order: 2;
         }

@@ -1,0 +1,45 @@
+<div class="maincont">
+  <div class="main">
+    <div class="text" #textContainer>
+      <p class="text0">
+        <span class="text0_1" aria-hidden="true">//</span>
+        <span>ABOUT STUDIO</span>
+      </p>
+      <h2 class="text1">
+        <span class="p1">A full-service </span>
+        <span class="p2">digital studio built for modern businesses</span>
+      </h2>
+      <p class="text2">
+        We design fast, beautiful websites, build intelligent AI chatbots, and automate the busywork
+        so you can focus on running your business.
+      </p>
+    </div>
+    <div class="canvas">
+      <!-- d3 and the map data are only downloaded when this section scrolls into view. -->
+      @defer (on viewport) {
+        <app-globe />
+      } @placeholder {
+        <div class="globe-placeholder"></div>
+      }
+    </div>
+  </div>
+
+  <div class="ticker-row">
+    <div class="ticker-cap"></div>
+    <div class="ticker-window">
+      <p class="sr-only">
+        Web development, chatbots, automation, UI/UX design, strategy, growth and support.
+      </p>
+      <div class="marquee-track" aria-hidden="true">
+        @for (copy of copies; track copy) {
+          <div class="marquee-set">
+            @for (word of words; track word) {
+              <span class="marquee-word">{{ word }}</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+    <div class="ticker-cap"></div>
+  </div>
+</div>

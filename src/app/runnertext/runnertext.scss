@@ -1,12 +1,13 @@
-.filler{
-    height: 100px;
-    background-color: black;
+.filler {
+  height: 100px;
+  background-color: black;
 }
 
-.wrap{
+.wrap {
   display: flex;
   justify-content: center;
   background-color: black;
+
   .ticker-wrap {
     width: 90%;
     height: auto;
@@ -17,14 +18,14 @@
     padding: 16px 0;
     background-color: black;
     transform: translateZ(0);
-    z-index: 999;
+    z-index: 1;
     position: relative;
   }
 }
 
 .ticker-wrap::before,
 .ticker-wrap::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   bottom: 0;
@@ -44,11 +45,24 @@
   background: linear-gradient(to left, black, transparent);
 }
 
+// The strip holds four copies of the text and moves left by one copy (25%), then repeats.
+// Durations keep the speed close to 120px per second at each text size.
 .ticker {
   display: flex;
   width: max-content;
   will-change: transform;
   backface-visibility: hidden;
+  animation: ticker-scroll 10s linear infinite;
+}
+
+.ticker-wrap:hover .ticker {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-scroll {
+  to {
+    transform: translate3d(-25%, 0, 0);
+  }
 }
 
 .ticker-wrap .ticker-item {
@@ -60,22 +74,13 @@
   font-family: Verdana, sans-serif;
   padding: 0 3rem;
 }
-.ticker-wrap .ticker-item {
-  white-space: nowrap;
-  font-size: 50px;
-  font-weight: bolder;
-  letter-spacing: 0.08em;
-  color: aliceblue;
-  font-family: Verdana, sans-serif;
-  padding: 0 3rem;
-  text-shadow: none;
-  -webkit-text-stroke: 0;
-}
 
-/* Responsive media queries */
 @media (max-width: 480px) {
   .ticker-wrap {
     padding: 8px 0;
+  }
+  .ticker {
+    animation-duration: 3s;
   }
   .ticker-wrap .ticker-item {
     font-size: 16px;
@@ -88,6 +93,9 @@
   .ticker-wrap {
     padding: 10px 0;
   }
+  .ticker {
+    animation-duration: 4s;
+  }
   .ticker-wrap .ticker-item {
     font-size: 22px;
     padding: 0 1rem;
@@ -99,6 +107,9 @@
   .ticker-wrap {
     padding: 12px 0;
   }
+  .ticker {
+    animation-duration: 6.5s;
+  }
   .ticker-wrap .ticker-item {
     font-size: 34px;
     padding: 0 1.5rem;
@@ -106,17 +117,18 @@
   }
 }
 
-@media (min-width: 1025px) and (max-width: 1439px) {
-  .ticker-wrap .ticker-item {
-    font-size: 50px;
-    padding: 0 3rem;
-  }
-}
-
 @media (min-width: 1440px) {
+  .ticker {
+    animation-duration: 12s;
+  }
   .ticker-wrap .ticker-item {
     font-size: 60px;
     padding: 0 4rem;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+  }
+}

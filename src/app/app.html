@@ -1,1 +1,9 @@
-<router-outlet></router-outlet>
+<a class="skip-link" href="#main-content" (click)="skipToContent($event)">Skip to content</a>
+
+<router-outlet />
+
+@if (chatbotEnabled) {
+  @defer (on idle) {
+    <app-chat-widget />
+  }
+}

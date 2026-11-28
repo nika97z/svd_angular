@@ -1,112 +1,86 @@
-
 <div class="body">
-    <div class="vidholder">
-        <div class="filler"></div>
-        <div class="video">
-            <video id="vid" src="/Hero.mp4" width="100%" autoplay muted loop playsinline preload="auto" webkit-playsinline>
-                <source src="/Hero.mp4" type="video/mp4">
-            </video>
-        </div>
-        <div class="overlay">
-            <p class="overlay-text1">Creating Digital Masterpieces </p>
-            <p class="overlay-text2">We design, build, and automate the digital experiences that turn visitors into customers.</p>
-            <a routerLink="/contact" class="overlay-link" (mouseenter)="onLinkMouseMove($event)" (mousemove)="onLinkMouseMove($event)">CONTACT US</a>
-        </div>
+  <div class="vidholder">
+    <div class="video">
+      <video
+        #heroVideo
+        src="/hero.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+        aria-hidden="true"
+      ></video>
     </div>
-    <div class="serv">
-            <svg xmlns="http://www.w3.org/2000/svg" class="circle" viewBox="0 0 16 16" fill="black">
-                <circle cx="8" cy="8" r="7" stroke="rgb(61, 57, 57)" stroke-width="0.2"/>
-                <circle cx="8" cy="8" r="2.33" stroke="rgb(61, 57, 57)" stroke-width="0.17"/>
-            </svg>
-            <div class="web ser">
-                <a routerLink="/web-development" class="card-link" title="Web Development"></a>
-                <div class="wraper_1">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="756" height="468" viewBox="0 0 756 468" preserveAspectRatio="xMidYMid slice">
-                        <defs>
-                        <pattern id="gridPattern0" width="39.7895" height="39.7895" patternUnits="userSpaceOnUse">
-                        <rect width="39.7895" height="39.7895" fill="#000000" stroke="#2C2C2C"/>
-                        </pattern>
-                        </defs>
-                        <rect width="756" height="468" fill="url(#gridPattern0)"/>
-                    </svg>
-                </div>
-                <p class="web_header">Web Development</p>
-                <p class="web_text">
-                    Custom-built or Shopify-powered, we design fast, responsive
-                    websites engineered to turn visitors into paying customers.
-                </p>
-                <a routerLink="/web-development" class="explore">
-                    <p>Explore</p>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right"> <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>  </svg>
-                </a>
-            </div>
-            <div class="chat ser">
-                <a routerLink="chatbot" class="card-link" title="Web Development"></a>
-                <div class="wraper_1">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="756" height="468" viewBox="0 0 756 468" preserveAspectRatio="xMidYMid slice">
-                        <defs>
-                        <pattern id="gridPattern1" width="39.7895" height="39.7895" patternUnits="userSpaceOnUse">
-                        <rect width="39.7895" height="39.7895" fill="#000000" stroke="#2C2C2C"/>
-                        </pattern>
-                        </defs>
-                        <rect width="756" height="468" fill="url(#gridPattern1)"/>
-                    </svg>
-                </div>
-                <p class="web_header">AI Chatbots That Never Sleep</p>
-                <p class="web_text">
-                    Smart, conversational chatbots that answer questions, qualify
-                    leads, and support your customers around the clock.
-                </p>
-                <a routerLink="/chatbot" class="explore">
-                    <p>Explore</p>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right"> <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>  </svg>
-                </a>
-            </div>
-            <div class="ai ser">
-                <a routerLink="ai-automatization" class="card-link" title="Web Development"></a>
-                <div class="wraper_1">
-                    <div class="wraper_1">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="756" height="468" viewBox="0 0 756 468" preserveAspectRatio="xMidYMid slice">
-                        <defs>
-                        <pattern id="gridPattern2" width="39.7895" height="39.7895" patternUnits="userSpaceOnUse">
-                        <rect width="39.7895" height="39.7895" fill="#000000" stroke="#2C2C2C"/>
-                        </pattern>
-                        </defs>
-                        <rect width="756" height="468" fill="url(#gridPattern2)"/>
-                    </svg>
-                </div>
-                </div>
-                <p class="web_header">Automation That Saves You Hours</p>
-                <p class="web_text">
-                    We connect your tools and streamline repetitive workflows, so
-                    your team can focus on the work that actually grows the business.
-                </p>
-                <a routerLink="/ai-automatization" class="explore">
-                    <p>Explore</p>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right"> <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>  </svg>
-                </a>
-            </div>
-            <div class="ui ser">
-                <a routerLink="ui/ux_design" class="card-link" title="Web Development"></a>
-                <div class="wraper_1">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="756" height="468" viewBox="0 0 756 468" preserveAspectRatio="xMidYMid slice">
-                        <defs>
-                        <pattern id="gridPattern3" width="39.7895" height="39.7895" patternUnits="userSpaceOnUse">
-                        <rect width="39.7895" height="39.7895" fill="#000000" stroke="#2C2C2C"/>
-                        </pattern>
-                        </defs>
-                        <rect width="756" height="468" fill="url(#gridPattern3)"/>
-                    </svg>
-                </div>
-                <p class="web_header">OU/UX Design</p>
-                <p class="web_text">
-                    Clean, intuitive interfaces built on real user research -
-                    designed to make every interaction simple and on-brand.                              
-                </p>
-                <a routerLink="/ui/ux_design" class="explore">
-                    <p>Explore</p>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right"> <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>  </svg>
-                </a>
-            </div>
+    <div class="overlay">
+      <h1 class="overlay-text1">Creating Digital Masterpieces</h1>
+      <p class="overlay-text2">
+        We design, build, and automate the digital experiences that turn visitors into customers.
+      </p>
+      <a routerLink="/contact" class="overlay-link" appSpotlight>CONTACT US</a>
+    </div>
+  </div>
+
+  <section class="serv" aria-label="Our services">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="circle"
+      viewBox="0 0 16 16"
+      fill="black"
+      aria-hidden="true"
+    >
+      <circle cx="8" cy="8" r="7" stroke="rgb(61, 57, 57)" stroke-width="0.2" />
+      <circle cx="8" cy="8" r="2.33" stroke="rgb(61, 57, 57)" stroke-width="0.17" />
+    </svg>
+    @for (card of cards; track card.link; let i = $index) {
+      <div class="ser {{ card.cls }}">
+        <!-- Makes the whole card clickable with a mouse; keyboard users use the Explore link. -->
+        <a [routerLink]="card.link" class="card-link" tabindex="-1" aria-hidden="true"></a>
+        <div class="card-bg" aria-hidden="true">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="756"
+            height="468"
+            viewBox="0 0 756 468"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <defs>
+              <pattern
+                [attr.id]="'gridPattern' + i"
+                width="39.7895"
+                height="39.7895"
+                patternUnits="userSpaceOnUse"
+              >
+                <rect width="39.7895" height="39.7895" fill="#000000" stroke="#2C2C2C" />
+              </pattern>
+            </defs>
+            <rect width="756" height="468" [attr.fill]="'url(#gridPattern' + i + ')'" />
+          </svg>
         </div>
+        <h2 class="web_header">{{ card.title }}</h2>
+        <p class="web_text">{{ card.text }}</p>
+        <a [routerLink]="card.link" class="explore">
+          <p>
+            Explore<span class="sr-only"> {{ card.name }}</span>
+          </p>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+    }
+  </section>
 </div>

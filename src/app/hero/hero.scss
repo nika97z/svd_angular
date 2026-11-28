@@ -1,793 +1,337 @@
-
 :host {
-    display: block;
-}
-.body{
-    height: auto;
-    background-color: #000;
+  display: block;
 }
 
-.vidholder{
-    width: 100%;
-    height: 100vh;
-    position: relative;
-    background-color: #000;
-    .overlay{
-        position: relative;
-        top: 25%;
-        left: 10%;
-        z-index: 2;
-        width: 40%;
-        height: auto;
-        color: white;
-        .overlay-text1{
-            font-size: 5rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-        .overlay-text2{
-            font-size: 1.25rem;
-            font-weight: 300;
-            margin-bottom: 40px;
-        }
-        .overlay-link{
-            position: relative;
-            overflow: hidden;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 16px 36px;
-            background: linear-gradient(180deg, #fdf6ec 0%, #f2e2cd 100%);
-            color: #7a4326;
-            font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-            text-decoration: none;
-            border-radius: 50px;
-            isolation: isolate;
-            transition: transform 0.3s ease;
-            --x: 50%;
-            --y: 50%;
-        }
-        .overlay-link::before{
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            border-radius: inherit;
-            background: radial-gradient(circle 100px at var(--x) var(--y), rgba(255, 255, 247, 0.9) 0%, rgba(255, 255, 255, 0.733) 55%, transparent 80%);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-        .overlay-link::after{
-            content: "\2192";
-            font-size: 1rem;
-        }
-        .overlay-link:hover{
-            transform: scale(1.04);
-        }
-        .overlay-link:hover::before{
-            opacity: 1;
-        }
-    }
-    .video{
-        width: 120%;
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 1;
-        video {
-            display: block;
-        }
-    }
+.body {
+  background-color: #000;
+  // The video is intentionally wider than the screen.
+  overflow-x: clip;
 }
-.serv{
-    position: relative;
-    margin-left: 10%;
-    width: 67%;
-    height: 80vh;
-    z-index: 4;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    touch-action: pan-y;
-    background-color: #171717;
-    .circle {
-        position: absolute;
-        z-index: 455;
-        width: 90px;
-        height: 90px;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+
+/* ---------- Video backdrop and headline ---------- */
+
+.vidholder {
+  position: relative;
+  // The headline sits in normal flow, so the services grid below can never cover it.
+  padding: clamp(140px, 25vh, 280px) 0 0 10%;
+
+  .video {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max(120%, 1100px);
+    z-index: 1;
+
+    video {
+      display: block;
+      width: 100%;
     }
-    .ser{
-        border-radius: 15px;
+  }
+
+  .overlay {
+    position: relative;
+    z-index: 2;
+    width: 40vw;
+    color: white;
+
+    .overlay-text1 {
+      font-size: clamp(2rem, 4.2vw, 5rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .overlay-text2 {
+      font-size: clamp(1rem, 1.3vw, 1.25rem);
+      font-weight: 300;
+      margin-bottom: 40px;
+    }
+
+    .overlay-link {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: linear-gradient(180deg, #fdf6ec 0%, #f2e2cd 100%);
+      color: #7a4326;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border-radius: 50px;
+      isolation: isolate;
+      transition: transform 0.3s ease;
+      --x: 50%;
+      --y: 50%;
+    }
+
+    .overlay-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle 100px at var(--x) var(--y),
+        rgba(255, 255, 247, 0.9) 0%,
+        rgba(255, 255, 255, 0.733) 55%,
+        transparent 80%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay-link::after {
+      content: '\2192';
+      font-size: 1rem;
+    }
+
+    .overlay-link:hover {
+      transform: scale(1.04);
+    }
+
+    .overlay-link:hover::before {
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------- Services grid (overlaps the bottom of the video) ---------- */
+
+.serv {
+  position: relative;
+  z-index: 4;
+  margin: clamp(40px, 7vh, 90px) 0 0 5%;
+  width: 70%;
+  height: 80vh;
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  touch-action: pan-y;
+  background-color: #171717;
+
+  .circle {
+    position: absolute;
+    z-index: 455;
+    width: 90px;
+    height: 90px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .ser {
+    border-radius: 15px;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    background-color: #171717;
+    touch-action: pan-y;
+    overflow: hidden;
+
+    .web_header {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .web_text {
+      width: 95%;
+      font-size: 1.2rem;
+      line-height: 1.4;
+      min-height: 4.2em;
+    }
+
+    .card-link {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      touch-action: pan-y;
+    }
+
+    .explore {
+      display: flex;
+      align-items: center;
+      transition: background 0.3s ease;
+      height: 20%;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background:
+        linear-gradient(rgb(39, 39, 39), rgb(39, 39, 39)) padding-box,
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.35),
+            rgba(65, 65, 65, 0.4),
+            rgba(255, 255, 255, 0.35)
+          )
+          border-box;
+      padding: 20px 10px;
+      width: 30%;
+      margin-top: 15px;
+      gap: 15px;
+      z-index: 6;
+
+      &:hover {
+        background:
+          linear-gradient(rgb(50, 50, 50), rgb(50, 50, 50)) padding-box,
+          linear-gradient(
+              to bottom,
+              rgba(255, 255, 255, 0.6),
+              rgba(100, 100, 100, 0.5),
+              rgba(255, 255, 255, 0.6)
+            )
+            border-box;
+      }
+    }
+
+    path,
+    .card-bg svg pattern rect {
+      transition: stroke 0.4s ease;
+    }
+
+    &:hover path,
+    &:hover .card-bg svg pattern rect {
+      stroke: #ff2e2e;
+    }
+
+    a {
+      text-decoration: none;
+      color: wheat;
+    }
+
+    p,
+    h2 {
+      color: aliceblue;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+
+      svg {
         width: 100%;
         height: 100%;
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        justify-items: flex-start;
-        padding: 20px;
-        background-color: #171717;
-        touch-action: pan-y;
-        .web_header{
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-        .web_text{
-            width: 95%;
-            font-size: 1.2rem;
-            line-height: 1.4;
-            min-height: 4.2em;
-        }
-        .card-link {
-            position: absolute;
-            inset: 0;
-            z-index: 5;
-            touch-action: pan-y;
-        }
-        .explore{
-            display: flex;
-            align-items: center;
-            transition: background 0.3s ease;
-            height: 20%;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            background:
-                linear-gradient(rgb(39, 39, 39), rgb(39, 39, 39)) padding-box,
-                linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(65,65,65,0.4), rgba(255,255,255,0.35)) border-box;
-            padding-left: 10px;
-            padding-right: 10px;
-            padding-top: 20px;
-            padding-bottom: 20px;
-            width: 30%;
-            margin-top: 15px;
-            gap: 15px;
-            z-index: 6;
-            &:hover{
-                background:
-                    linear-gradient(rgb(50, 50, 50), rgb(50, 50, 50)) padding-box,
-                    linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(100,100,100,0.5), rgba(255,255,255,0.6)) border-box;
-                    z-index: 6;
-            }
-        }
-        path, .wraper_1 svg pattern rect {
-            transition: stroke 0.4s ease;
-        }
-        &:hover path, &:hover .wraper_1 svg pattern rect{
-            stroke: #ff2e2e;
-        }
-        a{
-            text-decoration: none;
-            color: wheat;
-        }
-        p{
-            color: aliceblue;
-            position: relative;
-            z-index: 2;
-        }
-        .wraper_1{
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            svg {
-                width: 100%;
-                height: 100%;
-            }
-        }
+      }
     }
-    .web{
-        border-right: solid 1px rgb(61, 57, 57);
-        border-bottom: solid 1px rgb(61, 57, 57);
-        overflow: hidden;
+  }
 
-    }
-    .chat{
-        border-bottom: solid 1px rgb(61, 57, 57);
-        overflow: hidden;
-    }
-    .ai{
-        border-right: solid 1px rgb(61, 57, 57);
-        overflow: hidden;
-    }
-    .ui{
-        overflow: hidden;
-    }
+  .web {
+    border-right: solid 1px rgb(61, 57, 57);
+    border-bottom: solid 1px rgb(61, 57, 57);
+  }
+
+  .chat {
+    border-bottom: solid 1px rgb(61, 57, 57);
+  }
+
+  .ai {
+    border-right: solid 1px rgb(61, 57, 57);
+  }
 }
 
-@media screen and (max-width: 899px) {
-    .serv .ser {
-        &:hover path, &:hover .wraper_1 svg pattern rect{
-            stroke: revert;
-        }
-        .explore:hover{
-            background:
-                linear-gradient(rgb(39, 39, 39), rgb(39, 39, 39)) padding-box,
-                linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(65,65,65,0.4), rgba(255,255,255,0.35)) border-box;
-        }
-    }
-}
+/* ---------- Phones and tablets: one column, shorter cards ---------- */
 
-@media screen and (max-width: 400px){
-    .vidholder{
-        display: flex;
-        justify-content: center;
-        .main{
-            display: none;
-        }
-        .headholder{
-            height: 100px;
-            width: 100px;
-            background-color: black;
-        }
-        .video{
-            width: 700px;
-            left: 20%;
-            transform: translate(-20%);
-        }
-        .overlay{
-            top: 3%;
-            left: -8%;
-            width: 250px;
-            .overlay-text1{
-                font-size: 2rem;
-            }
-            .overlay-text2{
-                font-size: 1rem;
-            }
-            .overlay-link{
-                padding: 8px 22px;
-                font-size: 0.5rem;
-            }
-            .overlay-link:hover{
-                transform: none;
-            }
-            .overlay-link:hover::before{
-                opacity: 0;
-            }
-        }
-    }
-    .serv{
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 1fr 1fr;
-        margin-top: calc(270px - 100vh);
-        margin-left: 5%;
-        width: 90%;
-        height: 1000px;
-        gap: 10px;
-        .ser {
-            .web_text {
-                display: none;
-            }
-            .web_header{
-                font-size: 1.3rem;
-            }
-        }
-        .circle{
-            display: none;
-        }
-        .web, .chat, .ai {
-            border-right: none;
-            border-bottom: solid 2px rgb(111, 23, 179);
-        }
-    }
-}
+@media screen and (max-width: 1024px) {
+  .vidholder {
+    padding: 32px 0 0 8%;
 
-@media screen and (min-width:401px) and (max-width: 500px){
-    .vidholder{
-        display: flex;
-        justify-content: center;
-        .main{
-            display: none;
-        }
-        .headholder{
-            height: 100px;
-            width: 100px;
-            background-color: black;
-        }
-        .video{
-            width: 900px;
-            left: 25%;
-            transform: translate(-25%);
-        }
-        .overlay{
-            top: 3%;
-            left: -12%;
-            width: 250px;
-            .overlay-text1{
-                font-size: 2rem;
-            }
-            .overlay-text2{
-                font-size: 1rem;
-            }
-            .overlay-link{
-                padding: 8px 22px;
-                font-size: 0.5rem;
-            }
-        }
+    .video {
+      width: clamp(700px, 180vw, 1100px);
+      left: 60%;
     }
-    .serv{
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 1fr 1fr;
-        margin-top: calc(342px - 100vh);
-        margin-left: 5%;
-        width: 90vw;
-        height: 1000px;
-        gap: 10px;
-        .ser {
-            .web_text {
-                display: none;
-            }
-            .web_header{
-                font-size: 1.3rem;
-            }
-        }
-        .circle{
-            display: none;
-        }
-        .web, .chat, .ai {
-            border-right: none;
-            border-bottom: solid 2px rgb(111, 23, 179);
-        }
-        .chat{
-            border-bottom: solid 2px rgb(111, 23, 179);
-        }
-    }
-}
 
-@media screen and (min-width:501px) and (max-width: 600px){
-    .vidholder{
-        display: flex;
-        justify-content: center;
-        .main{
-            display: none;
-        }
-        .headholder{
-            height: 100px;
-            width: 100px;
-            background-color: black;
-        }
-        .video{
-            width: 850px;
-            left: 10%;
-            transform: translate(-20%);
-        }
-        .overlay{
-            top: 5%;
-            left: -12%;
-            width: 250px;
-            .overlay-text1{
-                font-size: 2rem;
-            }
-            .overlay-text2{
-                font-size: 1rem;
-            }
-            .overlay-link{
-                padding: 8px 22px;
-                font-size: 0.5rem;
-            }
-        }
-    }
-    .serv{
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 1fr 1fr;
-        margin-top: calc(325px - 100vh);
-        margin-left: 9%;
-        width: 444px;
-        height: 1000px;
-        gap: 10px;
-        .ser .web_text {
-            display: none;
-        }
-        .circle{
-            display: none;
-        }
-        .web, .chat, .ai {
-            border-right: none;
-            border-bottom: solid 2px rgb(111, 23, 179);
-        }
-        .chat{
-            border-bottom: solid 2px rgb(111, 23, 179);
-        }
-    }
-}
-@media screen and (min-width:601px) and (max-width: 664px){
-    .vidholder{
-        display: flex;
-        justify-content: center;
-        height: 1470px;
-        .main{
-            display: none;
-        }
-        .headholder{
-            height: 100px;
-            width: 100px;
-            background-color: black;
-        }
-        .video{
-            width: 1100px;
-            left: 45%;
-            transform: translate(-45%);
-        }
-        .overlay{
-            top: 5%;
-            left: -20%;
-            .overlay-text1{
-                font-size: 2rem;
-            }
-            .overlay-text2{
-                font-size: 1rem;
-            }
-            .overlay-link{
-                padding: 8px 22px;
-                font-size: 0.5rem;
-            }
-        }
-    }
-    .serv{
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 1fr 1fr;
-        margin-top: -1050px;
-        margin-left: 5%;
-        width: clamp(530px, 83%, 590px);
-        height: 1000px;
-        .circle{
-            display: none;
-        }
-        .chat{
-            border-radius: 15px;
-        }
-        .web, .chat, .ai {
-            border-right: none;
-            border-bottom: solid 2px rgb(111, 23, 179);
-        }
-    }
-}
+    .overlay {
+      width: min(85%, 460px);
 
-@media screen and (min-width:665px) and (max-width: 764px){
-    .vidholder{
-        display: flex;
-        justify-content: center;
-        height: 1470px;
-        .main{
-            display: none;
-        }
-        .headholder{
-            height: 100px;
-            width: 100px;
-            background-color: black;
-        }
-        .video{
-            width: 1100px;
-            left: 45%;
-            transform: translate(-45%);
-        }
-        .overlay{
-            top: 5%;
-            left: -20%;
-            .overlay-text1{
-                font-size: 2rem;
-            }
-            .overlay-text2{
-                font-size: 1rem;
-            }
-            .overlay-link{
-                padding: 8px 22px;
-                font-size: 0.5rem;
-            }
-        }
-    }
-    .serv{
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 1fr 1fr;
-        margin-top: -1050px;
-        margin-left: 5%;
-        width: clamp(530px, 81%, 550px);
-        height: 1000px;
-        .circle{
-            display: none;
-        }
-        .chat{
-            border-radius: 15px;
-        }
-        .web, .chat, .ai {
-            border-right: none;
-            border-bottom: solid 2px rgb(111, 23, 179);
-        }
-    }
-}
+      .overlay-text1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+      }
 
-@media screen and (min-width:765px) and (max-width: 899px){
-    .vidholder{
-        display: flex;
-        justify-content: center;
-        height: 1470px;
-        .main{
-            display: none;
-        }
-        .headholder{
-            height: 100px;
-            width: 100px;
-            background-color: black;
-        }
-        .video{
-            width: 1100px;
-            left: 45%;
-            transform: translate(-45%);
-        }
-        .overlay{
-            top: 5%;
-            left: -20%;
-            .overlay-text1{
-                font-size: 2rem;
-            }
-            .overlay-text2{
-                font-size:1rem;
-            }
-            .overlay-link{
-                padding: 8px 22px;
-                font-size: 0.5rem;
-            }
-        }
-    }
-    .serv{
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 1fr 1fr;
-        margin-top: -1050px;
-        margin-left: 7%;
-        width: clamp(530px, 72%, 630px);
-        height: 1000px;
-        .circle{
-            display: none;
-        }
-        .web, .chat, .ai {
-            border-right: none;
-            border-bottom: solid 2px rgb(111, 23, 179);
-        }
-    }
-}
+      .overlay-text2 {
+        font-size: 1rem;
+        margin-bottom: 24px;
+      }
 
-@media screen and (min-width:900px) and (max-width: 1024px){
-    .vidholder{
-        display: flex;
-        justify-content: center;
-        height: 1470px;
-        .main{
-            display: none;
-        }
-        .headholder{
-            height: 100px;
-            width: 100px;
-            background-color: black;
-        }
-        .video{
-            width: 1100px;
-            left: 45%;
-            transform: translate(-45%);
-        }
-        .overlay{
-            top: 5%;
-            left: -20%;
-            .overlay-text1{
-                font-size: 3rem;
-            }
-            .overlay-text2{
-                font-size: 1rem;
-            }
-            .overlay-link{
-                padding: 10px 25px;
-                font-size: 0.7rem;
-            }
-        }
+      .overlay-link {
+        padding: 10px 24px;
+        font-size: 0.75rem;
+      }
     }
-    .serv{
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 1fr 1fr;
-        margin-top: -1050px;
-        margin-left: 12%;
-        width: 61%;
-        height: 1000px;
-        .circle{
-            display: none;
-        }
-        .web, .chat, .ai {
-            border-right: none;
-            border-bottom: solid 2px rgb(111, 23, 179);
-        }
-    }
-}
+  }
 
-@media screen and (min-width:1025px) and (max-width: 1134px){
-    .vidholder{
-        .video{
-            width: 1500px;
-        }
-        .overlay{
-            .overlay-text1{
-                font-size: 3rem;
-            }
-            .overlay-text2{
-                font-size: 1rem;
-            }
-            .overlay-link{
-                padding: 10px 25px;
-                font-size: 0.7rem;
-            }
-        }
-    }
-    .serv{
-        margin-top: calc(570px - 100vh);
-        width: 73%;
-        margin-left: 5%;
-    }
-}
+  .serv {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 250px);
+    height: auto;
+    min-height: 0;
+    width: min(90%, 630px);
+    margin: 48px 0 0 5%;
+    gap: 10px;
 
-@media screen and (min-width:1135px) and (max-width: 1200px){
-    .vidholder{
-        .video{
-            width: 1500px;
-        }
-        .overlay{
-            .overlay-text1{
-                font-size: 3rem;
-            }
-            .overlay-text2{
-                font-size: 1rem;
-            }
-            .overlay-link{
-                padding: 10px 25px;
-                font-size: 0.7rem;
-            }
-        }
+    .circle {
+      display: none;
     }
-    .serv{
-        margin-top: calc(570px - 100vh);
-        width: 72%;
-        margin-left: 5%;
-    }
-}
 
-@media screen and (min-width:1201px) and (max-width: 1300px){
-    .vidholder{
-        .video{
-            width: 1500px;
-        }
-        .overlay{
-            .overlay-text1{
-                font-size: 4rem;
-            }
-            .overlay-text2{
-                font-size: 1rem;
-            }
-            .overlay-link{
-                padding: 10px 25px;
-                font-size: 0.7rem;
-            }
-        }
-    }
-    .serv{
-        margin-top: calc(570px - 100vh);
-        width: 70%;
-        margin-left: 5%;
-    }
-}
+    .ser {
+      .web_text {
+        display: none;
+      }
 
-@media screen and (min-width:1301px) and (max-width: 1400px){
-    .vidholder{
-        .video{
-            width: 1500px;
-        }
-        .overlay{
-            .overlay-text1{
-                font-size: 4rem;
-            }
-            .overlay-link{
-                padding: 12px 30px;
-            }
-        }
-    }
-    .serv{
-        margin-top: calc(570px - 100vh);
-        width: 68%;
-        margin-left: 5%;
-    }
-}
-
-@media screen and (min-width:1401px) and (max-width: 1500px){
-    .vidholder{
-        .video{
-            width: 1500px;
-        }
-    }
-    .serv{
-        margin-top: calc(570px - 100vh);
-        width: 67%;
-        margin-left: 5%;
-    }
-}
-
-@media screen and (min-width:1501px) and (max-width: 1600px){
-    .vidholder{
-        .video{
-            width:1900px;
-        }
-    }
-    .serv{
-        margin-top: calc(735px - 100vh);
-        width: 66%;
-        margin-left: 11%;
-    }
-}
-
-@media screen and (min-width:1601px) and (max-width: 1700px){
-    .vidholder{
-        .video{
-            width: 2000px;
-        }
-    }
-    .serv{
-        margin-top: calc(760px - 100vh);
-        width: 70%;
-        margin-left: 5%;
-    }
-}
-
-@media screen and (min-width:1701px) and (max-width: 1800px){
-    .vidholder{
-        .video{
-            width: 2200px;
-        }
-    }
-    .serv{
-        margin-top: calc(835px - 100vh);
-        width: 75.5%;
-        margin-left: 5%;
-    }
-}
-
-@media screen and (min-width:1801px) and (max-width: 1900px){
-    .vidholder{
-        .video{
-            width: 2200px;
-        }
-    }
-    .serv{
-        margin-top: calc(835px - 100vh);
-        width: 70%;
-        margin-left: 5%;
-    }
-}
-
-
-@media screen and (min-width:1901px) and (max-width: 2000px){
-    .vidholder{
-        .video{
-            width: 130%;
-        }
-    }
-    .serv{
-        width: 68%;
-        margin-left: 9.5%;
-    }
-}
-
-@media screen and (max-width: 1024px){
-    
-    .serv .ser .web_header {
+      .web_header {
         margin-bottom: 30px;
-    }
-    .serv .ser .explore {
+      }
+
+      .explore {
         width: 130px;
         padding-left: 20px;
         padding-right: 20px;
+      }
     }
+
+    .web,
+    .chat,
+    .ai {
+      border-right: none;
+      border-bottom: solid 2px rgb(111, 23, 179);
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .serv .ser .web_header {
+    font-size: 1.3rem;
+  }
+}
+
+/* Touch screens have no hover: keep the cards and buttons static. */
+@media (hover: none) {
+  .vidholder .overlay .overlay-link:hover {
+    transform: none;
+  }
+
+  .vidholder .overlay .overlay-link:hover::before {
+    opacity: 0;
+  }
+
+  .serv .ser {
+    &:hover path,
+    &:hover .card-bg svg pattern rect {
+      stroke: revert;
+    }
+  }
 }

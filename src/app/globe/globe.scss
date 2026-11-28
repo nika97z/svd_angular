@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+canvas {
+  display: block;
+  width: 40vmin;
+  height: 40vmin;
+  cursor: grab;
+  // Vertical swipes still scroll the page on phones; horizontal drags spin the globe.
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.on {
+    opacity: 1;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}

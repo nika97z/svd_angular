@@ -1,14 +1,14 @@
 import { Component } from '@angular/core';
+import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
 import { Hero } from '../hero/hero';
 import { Runnertext } from '../runnertext/runnertext';
-import { WorkProces } from '../work-proces/work-proces';
-import { Footer } from '../footer/footer';
+import { WorkProcess } from '../work-process/work-process';
 
+/** The home page. */
 @Component({
   selector: 'app-main',
-  imports: [Header, Hero, Runnertext,WorkProces, Footer],
+  imports: [Header, Hero, Runnertext, WorkProcess, Footer],
   templateUrl: './main.html',
-  styleUrl: './main.scss',
 })
 export class Main {}
