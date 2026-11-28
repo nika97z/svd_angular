@@ -3,6 +3,11 @@
 }
 
 .body {
+  // On-screen width of hero.mp4. The services grid is sized from it so it fits the glowing box in
+  // the video (see .vidholder and .serv).
+  --video-width: max(120vw, 1100px);
+  // The box's top-right corner is rounded with a radius of 0.69% of the video's width.
+  --box-corner: calc(0.0069 * var(--video-width));
   background-color: #000;
   // The video is wider than the screen and, on wide screens, taller than the hero. Clip it to
   // the hero so it never paints over the section below.
@@ -16,7 +21,6 @@
 // across. The services grid sits on that surface: the hero is at least as tall as the landing point,
 // so the beam lands exactly on the grid's top edge.
 .vidholder {
-  --video-width: max(120vw, 1100px);
   position: relative;
   min-height: calc(0.378 * var(--video-width));
   // The headline sits in normal flow. If it doesn't fit above the landing point, the hero grows
@@ -114,8 +118,10 @@
   position: relative;
   z-index: 4;
   margin: 0 0 0 5%;
-  // Ends just inside the surface's glowing right edge: 50% + (71.1% - 50%) of the 120%-wide video.
-  width: 70.3%;
+  // The right edge sits on the box's glowing right edge, 71.71% across the centred video, and the
+  // top-right corner follows the glow's curve.
+  width: calc(45% + 0.2171 * var(--video-width));
+  border-top-right-radius: var(--box-corner);
   height: 80vh;
   min-height: 560px;
   display: grid;
@@ -246,6 +252,8 @@
 
   .chat {
     border-bottom: solid 1px rgb(61, 57, 57);
+    // The top-right card's corner is the grid's corner.
+    border-top-right-radius: var(--box-corner);
   }
 
   .ai {
@@ -257,8 +265,11 @@
 
 @media screen and (max-width: 1024px) {
   // Tablets: the video is centred, so the beam comes down at about 57% of the width.
-  .vidholder {
+  .body {
     --video-width: clamp(700px, 180vw, 1100px);
+  }
+
+  .vidholder {
     padding: 32px 0 24px 8%;
 
     .overlay {
@@ -286,10 +297,10 @@
     grid-template-rows: repeat(4, 250px);
     height: auto;
     min-height: 0;
-    // Covers the video's surface: from just left of its left edge (50% - 346px across here) to just
-    // inside its glowing right edge (50% + 238px).
+    // Covers the video's box: from just left of its left edge (50% - 349px across here) to its
+    // glowing right edge (50% + 21.71% of the video's width).
     margin: 0 0 0 max(16px, calc(50% - 360px));
-    width: calc(50% + 230px - max(16px, 50% - 360px));
+    width: calc(50% + 0.2171 * var(--video-width) - max(16px, 50% - 360px));
     gap: 10px;
 
     .circle {
@@ -318,6 +329,15 @@
       border-right: none;
       border-bottom: solid 2px rgb(111, 23, 179);
     }
+
+    // One column: the first card's corner is the grid's corner.
+    .chat {
+      border-top-right-radius: 15px;
+    }
+
+    .web {
+      border-top-right-radius: var(--box-corner);
+    }
   }
 }
 
@@ -344,6 +364,12 @@
   .serv {
     width: 90%;
     margin-left: 5%;
+    // The box's right edge is off-screen on phones, so the corner keeps the cards' usual shape.
+    border-top-right-radius: 0;
+
+    .web {
+      border-top-right-radius: 15px;
+    }
   }
 }
 
