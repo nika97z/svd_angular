@@ -11,8 +11,11 @@ import { geoEquirectangular, geoGraticule, geoOrthographic, geoPath } from 'd3';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 
-/** World land outlines (Natural Earth 1:110m via the world-atlas package), served from public/. */
-const LAND_URL = '/data/land-110m.json';
+/**
+ * World land outlines (Natural Earth 1:110m via the world-atlas package), served from public/.
+ * Relative to <base href>, so it also works when the site lives in a sub-folder (GitHub Pages).
+ */
+const LAND_URL = 'data/land-110m.json';
 /** Points spread evenly over the sphere; only the ones on land are drawn. */
 const DOT_COUNT = 35_000;
 /** Size of the off-screen map used to test whether a point is on land. */

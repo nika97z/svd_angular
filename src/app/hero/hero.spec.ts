@@ -22,8 +22,8 @@ describe('Hero', () => {
     expect(element.querySelectorAll('h1').length).toBe(1);
   });
 
-  it('loads the video from the lowercase file name used in public/', () => {
-    expect(element.querySelector('video')?.getAttribute('src')).toBe('/hero.mp4');
+  it('loads the video from the lowercase file name used in public/, relative to <base href>', () => {
+    expect(element.querySelector('video')?.getAttribute('src')).toBe('hero.mp4');
   });
 
   it('gives each card a keyboard-reachable Explore link with a distinct name', () => {
