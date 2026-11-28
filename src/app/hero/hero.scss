@@ -11,17 +11,24 @@
 
 /* ---------- Video backdrop and headline ---------- */
 
+// hero.mp4 (1442×1080) shows a light beam landing on a glowing surface. The surface's top edge is
+// 37.8% of the video's width down from the top of the video, and its glowing right edge is 71.7%
+// across. The services grid sits on that surface: the hero is at least as tall as the landing point,
+// so the beam lands exactly on the grid's top edge.
 .vidholder {
+  --video-width: max(120vw, 1100px);
   position: relative;
-  // The headline sits in normal flow, so the services grid below can never cover it.
-  padding: clamp(140px, 25vh, 280px) 0 0 10%;
+  min-height: calc(0.378 * var(--video-width));
+  // The headline sits in normal flow. If it doesn't fit above the landing point, the hero grows
+  // and the grid moves down, so the grid can never cover the CONTACT US button.
+  padding: clamp(140px, 25vh, 280px) 0 clamp(24px, 4vh, 48px) 10%;
 
   .video {
     position: absolute;
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: max(120%, 1100px);
+    width: var(--video-width);
     z-index: 1;
 
     video {
@@ -101,13 +108,14 @@
   }
 }
 
-/* ---------- Services grid (overlaps the bottom of the video) ---------- */
+/* ---------- Services grid (sits where the light beam lands) ---------- */
 
 .serv {
   position: relative;
   z-index: 4;
-  margin: clamp(40px, 7vh, 90px) 0 0 5%;
-  width: 70%;
+  margin: 0 0 0 5%;
+  // Ends just inside the surface's glowing right edge: 50% + (71.1% - 50%) of the 120%-wide video.
+  width: 70.3%;
   height: 80vh;
   min-height: 560px;
   display: grid;
@@ -248,16 +256,14 @@
 /* ---------- Phones and tablets: one column, shorter cards ---------- */
 
 @media screen and (max-width: 1024px) {
+  // Tablets: the video is centred, so the beam comes down at about 57% of the width.
   .vidholder {
-    padding: 32px 0 0 8%;
-
-    .video {
-      width: clamp(700px, 180vw, 1100px);
-      left: 60%;
-    }
+    --video-width: clamp(700px, 180vw, 1100px);
+    padding: 32px 0 24px 8%;
 
     .overlay {
-      width: min(85%, 460px);
+      // Keeps the text left of the beam.
+      width: min(45%, 460px);
 
       .overlay-text1 {
         font-size: clamp(2rem, 5vw, 3rem);
@@ -280,8 +286,10 @@
     grid-template-rows: repeat(4, 250px);
     height: auto;
     min-height: 0;
-    width: min(90%, 630px);
-    margin: 48px 0 0 5%;
+    // Covers the video's surface: from just left of its left edge (50% - 346px across here) to just
+    // inside its glowing right edge (50% + 238px).
+    margin: 0 0 0 max(16px, calc(50% - 360px));
+    width: calc(50% + 230px - max(16px, 50% - 360px));
     gap: 10px;
 
     .circle {
@@ -310,6 +318,32 @@
       border-right: none;
       border-bottom: solid 2px rgb(111, 23, 179);
     }
+  }
+}
+
+// Phones: the video moves right so the beam comes down at about 83% of the width, beside the text
+// rather than through it, and lands on the right end of the first card.
+@media screen and (max-width: 600px) {
+  .vidholder {
+    padding: 16px 0 16px 8%;
+
+    .video {
+      left: 73.5%;
+    }
+
+    .overlay {
+      width: 70%;
+
+      // "Creating Digital" stays on one line down to 320px wide, so the text fits above the cards.
+      .overlay-text1 {
+        font-size: clamp(1.75rem, 8.9vw, 2rem);
+      }
+    }
+  }
+
+  .serv {
+    width: 90%;
+    margin-left: 5%;
   }
 }
 
