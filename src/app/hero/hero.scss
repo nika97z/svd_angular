@@ -4,8 +4,9 @@
 
 .body {
   background-color: #000;
-  // The video is intentionally wider than the screen.
-  overflow-x: clip;
+  // The video is wider than the screen and, on wide screens, taller than the hero. Clip it to
+  // the hero so it never paints over the section below.
+  overflow: clip;
 }
 
 /* ---------- Video backdrop and headline ---------- */
